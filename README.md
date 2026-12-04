@@ -5,7 +5,8 @@ Zabbix Proxy capacity planning: buffering theory, sizing formulas, and database 
 This repository is a response to real-world challenges I encountered while working with Zabbix in production. Due to poor planning in an infrastructure consisting of Zabbix Server and Zabbix Proxies, the proxy storage filled up very quickly during a Zabbix Server outage. This is unacceptable in a live environment, where stored historical data can be crucial for future troubleshooting or disaster recovery. In this repository, I cover the theory behind storage capacity planning, as well as how to measure and interpret key metrics.
 
 ## Theory 
-Zabbix Proxy operates in **store-and-forward** mode, so it is quite a challenge to predict the proper storage capacity. The calculations are a bit more complex when there is a need to keep storing data during an outage for example when the Server goes down on Friday and no one can restore it till Monday. Zabbix configuration is based on a configuration file, typically located at `/etc/zabbix/zabbix_proxy.conf`. To consciously implement such changes you need to familiarize yourself with some terms regarding Zabbix Server and Zabbix Proxy.
+Zabbix Proxy operates in **store-and-forward** mode, so it is quite a challenge to predict the proper storage capacity. The calculations are a bit more complex when there is a need to keep storing data during an outage for example when the Server goes down on Friday and no one can restore it till Monday. Zabbix configuration is based on a configuration file, typically located at `/etc/zabbix/zabbix_proxy.conf`. To consciously implement such changes you need to familiarize yourself with some terms regarding Zabbix Server and Zabbix Proxy. 
+> Most of the theory was based on the official Zabbix documentation. 
 
 ### Basic parameters
 | Parameter | Location | Description |
